@@ -10,6 +10,7 @@ const NoteModel = sequelize.define(
     isPrivate: { type: DataTypes.BOOLEAN, defaultValue: false },
     password: { type: DataTypes.STRING },
     userId: { type: DataTypes.STRING, allowNull: false },
+    categoryId: { type: DataTypes.STRING, allowNull: true },
   },
   { timestamps: true },
 );
@@ -23,6 +24,7 @@ export default class NoteMySQLRepository {
       isPrivate: noteEntity.isPrivate,
       password: noteEntity.password,
       userId: noteEntity.userId,
+      categoryId: noteEntity.categoryId,
     });
     return note.toJSON();
   }
