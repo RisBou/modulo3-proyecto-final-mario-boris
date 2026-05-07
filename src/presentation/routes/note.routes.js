@@ -1,7 +1,7 @@
 import { Router } from "express";
 import NoteController from "../controllers/note.controller.js";
 import NoteService from "../../application/use-cases/note.service.js";
-import  upload  from "../middlewares/upload.middleware.js";
+import upload from "../middlewares/upload.middleware.js";
 import { authMiddleware } from "../middlewares/auth.middleware.js";
 import { roleMiddleware } from "../middlewares/role.middleware.js";
 
@@ -63,7 +63,12 @@ const router = Router();
  *       400:
  *         description: Título o contenido faltante
  */
-router.post("/", authMiddleware, upload.single('image'), noteController.createNote);
+router.post(
+  "/",
+  authMiddleware,
+  upload.single("image"),
+  noteController.createNote,
+);
 
 /**
  * @swagger
@@ -128,7 +133,12 @@ router.get("/", authMiddleware, noteController.getNotesByUserId);
  *       404:
  *         description: Nota no encontrada
  */
-router.put("/:id", authMiddleware, upload.single('image'), noteController.updateNote);
+router.put(
+  "/:id",
+  authMiddleware,
+  upload.single("image"),
+  noteController.updateNote,
+);
 
 /**
  * @swagger
@@ -160,7 +170,12 @@ router.put("/:id", authMiddleware, upload.single('image'), noteController.update
  *       404:
  *         description: Nota no encontrada
  */
-router.delete("/:id", authMiddleware, roleMiddleware(["admin"]), noteController.deleteNote);
+router.delete(
+  "/:id",
+  authMiddleware,
+  roleMiddleware(["admin"]),
+  noteController.deleteNote,
+);
 
 /**
  * @swagger
@@ -203,5 +218,8 @@ router.delete("/:id", authMiddleware, roleMiddleware(["admin"]), noteController.
  *         description: No se pudo enviar el correo o no es dueño de la nota
  */
 router.post("/:id/share", authMiddleware, noteController.shareNote);
+
+//EJERCICIO 3
+router.get("/:id/public", noteController.getNotesByUserId);
 
 export default router;
