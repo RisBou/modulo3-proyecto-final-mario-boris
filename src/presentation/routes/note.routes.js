@@ -8,6 +8,7 @@ import { roleMiddleware } from "../middlewares/role.middleware.js";
 // Importamos el repositorio de MySQL y el servicio de Mail
 import NoteMySQLRepository from "../../infrastructure/database/mysql/note.mysql.repository.js";
 import MailService from "../../infrastructure/services/mail.service.js";
+import { privacyMiddleware } from "../middlewares/privacy.middleware.js";
 
 // inyeccion de dependencias
 const mailService = new MailService();
@@ -220,6 +221,6 @@ router.delete(
 router.post("/:id/share", authMiddleware, noteController.shareNote);
 
 //EJERCICIO 3
-router.get("/:id/public", noteController.getNotesByUserId);
+router.get("/:id/public", privacyMiddleware, noteController.getNoteById);
 
 export default router;

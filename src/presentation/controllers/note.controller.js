@@ -25,6 +25,18 @@ export default class NoteController {
     }
   };
 
+  getNoteById = async (req, res) => {
+    console.log(req.params.id);
+
+    const id = req.params.id;
+    try {
+      const notes = await this.noteService.getNoteById(id);
+      res.status(200).json(notes); // 200 OK
+    } catch (error) {
+      res.status(404).json({ error: error.message });
+    }
+  };
+
   updateNote = async (req, res) => {
     const { id } = req.params;
     const data = req.body;
